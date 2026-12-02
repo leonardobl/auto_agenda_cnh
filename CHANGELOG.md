@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto são documentadas neste arquivo, organizadas por data (AAAA-MM-DD, da mais recente para a mais antiga), em português (pt-BR).
 
+## 2026-12-02
+
+### Corrigido
+
+- Build da API falhava na Vercel (`helmet()`/`cors()`/outros pacotes CommonJS "não chamáveis") — faltava `esModuleInterop` no `tsconfig.json` do `apps/api`. Sem efeito no desenvolvimento local, que já funcionava.
+
 ## 2026-11-15
 
 ### Adicionado

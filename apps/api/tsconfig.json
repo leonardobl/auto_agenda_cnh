@@ -11,6 +11,15 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
+    // Implied by "module": "nodenext" under our own tsc, so `yarn build` (tsc --noEmit)
+    // and Node's own type-stripping never needed it explicitly — but Vercel's function
+    // builder (apps/api/api/index.ts) type-checks under a different module target that
+    // does NOT default this on, and without it a default import of a CJS package
+    // (express, cors, helmet, pg, bcryptjs — all of them here) types as the whole
+    // module namespace instead of its `module.exports`, so e.g. `helmet()` fails to
+    // compile with "This expression is not callable." Explicit here so it holds
+    // regardless of which build consumes this tsconfig.
+    "esModuleInterop": true,
 
     "strict": true,
     "noUnusedLocals": true,
