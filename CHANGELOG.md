@@ -6,7 +6,7 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo, org
 
 ### Corrigido
 
-- Build da API continuava falhando na Vercel (`helmet()` "não chamável") mesmo após adicionar `esModuleInterop` — a Vercel roda uma checagem de tipos própria sobre o arquivo de entrada da função serverless que não respeita essa configuração do projeto. Corrigido de vez: `apps/api/api/index.ts` virou `apps/api/api/index.js` (JavaScript puro, sem sintaxe de tipos), o que faz a Vercel pular essa checagem por completo; o empacotamento continua resolvendo normalmente os arquivos `.ts` importados por ele. Sem efeito no desenvolvimento local, que já funcionava.
+- Build da API continuava falhando na Vercel (`helmet()` "não chamável") mesmo após adicionar `esModuleInterop` e trocar o ponto de entrada da função serverless para `.js` (`apps/api/api/index.js`) — a causa raiz era outra: uma particularidade conhecida do pacote `helmet` (dual ESM/CJS), onde o verificador de tipos da Vercel resolve a importação padrão como o módulo inteiro em vez do `Helmet` chamável (ver helmetjs/helmet#438), mesmo em arquivos que a Vercel ainda assim verifica (`src/app.ts`, importado pela função). Corrigido de vez trocando essa importação específica por uma importação de namespace (`import * as helmetModule from 'helmet'`, usando `helmetModule.default()`), que resolve corretamente em qualquer modo de resolução. Sem efeito no desenvolvimento local, que já funcionava.
 
 ## 2026-11-15
 
