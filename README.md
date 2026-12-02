@@ -31,7 +31,7 @@ Este projeto não implementa um back-end de verdade para toda tela/endpoint que 
 
 O front-end (`apps/web`) é publicado automaticamente no **GitHub Pages** a cada push em `main` que toque `apps/web/` (`.github/workflows/deploy-pages.yml`), em `https://<usuário>.github.io/<repositório>/`. A tela de login já traz um aviso visível de que é um projeto de testes acadêmico, com as contas de demonstração (ver "Login de demonstração" abaixo).
 
-GitHub Pages só serve arquivos estáticos — **o back-end (`apps/api`) e o banco precisam de outra hospedagem** para o site publicado funcionar de ponta a ponta (login, cadastros, agendamento). Enquanto isso não estiver configurado, o site abre normalmente, mas nenhuma chamada à API terá sucesso. Para a demonstração pública deste projeto, isso é: **Supabase** (PostgreSQL gerenciado) + **Vercel** (API como função serverless, `apps/api/api/index.ts` + `apps/api/vercel.json`).
+GitHub Pages só serve arquivos estáticos — **o back-end (`apps/api`) e o banco precisam de outra hospedagem** para o site publicado funcionar de ponta a ponta (login, cadastros, agendamento). Enquanto isso não estiver configurado, o site abre normalmente, mas nenhuma chamada à API terá sucesso. Para a demonstração pública deste projeto, isso é: **Supabase** (PostgreSQL gerenciado) + **Vercel** (API como função serverless, `apps/api/api/index.js` + `apps/api/vercel.json`).
 
 ### Habilitar o GitHub Pages (uma vez)
 
@@ -51,7 +51,7 @@ GitHub Pages só serve arquivos estáticos — **o back-end (`apps/api`) e o ban
 ### API: Vercel
 
 1. [vercel.com](https://vercel.com) → **Add New → Project** → importe este repositório.
-2. **Root Directory**: `apps/api` (a Vercel detecta `api/index.ts` como função serverless automaticamente — não precisa de "Build Command").
+2. **Root Directory**: `apps/api` (a Vercel detecta `api/index.js` como função serverless automaticamente — não precisa de "Build Command").
 3. **Environment Variables** do projeto:
 
    | Variável | Valor |

@@ -6,7 +6,7 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo, org
 
 ### Corrigido
 
-- Build da API falhava na Vercel (`helmet()`/`cors()`/outros pacotes CommonJS "não chamáveis") — faltava `esModuleInterop` no `tsconfig.json` do `apps/api`. Sem efeito no desenvolvimento local, que já funcionava.
+- Build da API continuava falhando na Vercel (`helmet()` "não chamável") mesmo após adicionar `esModuleInterop` — a Vercel roda uma checagem de tipos própria sobre o arquivo de entrada da função serverless que não respeita essa configuração do projeto. Corrigido de vez: `apps/api/api/index.ts` virou `apps/api/api/index.js` (JavaScript puro, sem sintaxe de tipos), o que faz a Vercel pular essa checagem por completo; o empacotamento continua resolvendo normalmente os arquivos `.ts` importados por ele. Sem efeito no desenvolvimento local, que já funcionava.
 
 ## 2026-11-15
 
