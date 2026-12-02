@@ -1,13 +1,18 @@
-import express, { type Express } from 'express'
+import express, { type Express, type RequestHandler } from 'express'
 import cors from 'cors'
-// Namespace import, not `import helmet from 'helmet'`: Vercel's own TypeScript
-// type-check gate for serverless function files resolves helmet's default export
-// differently than our own `tsc`/Node do, typing a default import as the whole module
-// namespace instead of the callable `Helmet` type (TS2349 "not callable") — a known
-// quirk of helmet's dual ESM/CJS package (helmetjs/helmet#438). Reading `.default`
-// explicitly works under every resolver, since the property itself is always present
-// in helmet's type declarations.
-import * as helmetModule from 'helmet'
+import helmetImport from 'helmet'
+
+// Vercel's own TypeScript type-check gate for serverless function files resolves
+// helmet's default export as the whole module namespace instead of the callable
+// `Helmet` type (TS2349 "not callable") — a known quirk of helmet's dual ESM/CJS
+// package (helmetjs/helmet#438) that neither esModuleInterop nor a namespace import
+// (reading `.default` explicitly) avoided; both still hit the same mis-typing there,
+// even though every resolver this project's own `tsc`/Node use type it correctly.
+// Asserting through `unknown` sidesteps whatever type Vercel's checker infers for the
+// import, without affecting runtime: Node's own module resolution (real ESM here,
+// package.json "type": "module") still binds `helmetImport` to the real callable
+// export regardless of what TypeScript believes its type is.
+const helmet = helmetImport as unknown as (options?: Record<string, unknown>) => RequestHandler
 import type { Database } from './database/connection.ts'
 import { healthRoutes } from './routes/healthRoutes.ts'
 import { authRoutes } from './routes/authRoutes.ts'
@@ -26,7 +31,7 @@ interface CreateAppOptions {
 export function createApp({ appOrigin, db }: CreateAppOptions): Express {
   const app = express()
 
-  app.use(helmetModule.default())
+  app.use(helmet())
   app.use(cors({ origin: appOrigin }))
   app.use(express.json())
 
